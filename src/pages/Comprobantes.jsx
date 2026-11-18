@@ -920,7 +920,7 @@ export default function Comprobantes({ initialCreating = false }) {
     setItems((prev) => {
       const idx = prev.findIndex((it) => it.product_id === prodSel.id);
       if (idx >= 0) {
-        return prev.map((it, i) => i === idx ? { ...it, quantity: it.quantity + Number(itemQty) } : it);
+        return prev.map((it, i) => i === idx ? { ...it, quantity: Number(it.quantity) + Number(itemQty) } : it);
       }
       return [...prev, {
         product_id:  prodSel.id,
