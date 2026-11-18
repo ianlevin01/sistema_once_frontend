@@ -289,14 +289,14 @@ export default function Cajas() {
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
               <thead>
                 <tr style={{ background: "var(--bg3)" }}>
-                  {["Fecha", "Concepto", "Medio", "Monto", "Usuario", "Detalle", ""].map((h) => (
+                  {["Fecha", "Concepto", "Cliente / Proveedor", "Medio", "Monto", "Usuario", "Detalle", ""].map((h) => (
                     <th key={h} style={{ padding: "8px 10px", textAlign: "left", fontSize: 10, color: "var(--text-dim)", textTransform: "uppercase" }}>{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
                 {detalle.items.length === 0 && (
-                  <tr><td colSpan={7} style={{ padding: 20, textAlign: "center", color: "var(--text-dim)" }}>Sin movimientos</td></tr>
+                  <tr><td colSpan={8} style={{ padding: 20, textAlign: "center", color: "var(--text-dim)" }}>Sin movimientos</td></tr>
                 )}
                 {detalle.items.map((m) => {
                   const editable = m.origen_tipo === "transferencia";
@@ -304,6 +304,7 @@ export default function Cajas() {
                     <tr key={m.id} style={{ borderBottom: "1px solid var(--border)" }}>
                       <td style={{ padding: "7px 10px", whiteSpace: "nowrap", fontFamily: "var(--font-mono)" }}>{fmtFecha(m.fecha)}</td>
                       <td style={{ padding: "7px 10px" }}>{CAT_LABEL[m.categoria] || m.categoria}</td>
+                      <td style={{ padding: "7px 10px", fontWeight: 600 }}>{m.contraparte || "—"}</td>
                       <td style={{ padding: "7px 10px" }}>{m.medio}</td>
                       <td style={{ padding: "7px 10px", fontFamily: "var(--font-mono)", fontWeight: 700, color: m.tipo === "ingreso" ? "var(--success)" : "var(--danger)", whiteSpace: "nowrap" }}>
                         {m.tipo === "ingreso" ? "+" : "−"}{fmtMonto(m.monto, m.divisa)}
