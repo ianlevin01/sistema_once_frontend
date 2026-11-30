@@ -6,6 +6,7 @@ import { useAuth } from "../utils/useAuth";
 import ProductSearchBar from "../components/ProductSearchBar";
 import { calcGanancia, getTasa } from "../utils/calcGanancia";
 import { printWebOrderPDF } from "../utils/printDoc";
+import { etiquetaSitio, estiloEtiquetaSitio } from "../utils/sitios";
 
 const COLORS = [
   { value:"pending", label:"Sin marcar", circle:"#9ca3af", bg:"var(--bg3)",              border:"var(--border)"  },
@@ -850,6 +851,9 @@ export default function WebOrders() {
                       <span style={{ fontFamily:"var(--font-mono)", fontSize:12, fontWeight:700, color:"var(--text-dim)" }}>
                         #{o.numero}
                       </span>
+                      {etiquetaSitio(o.sitio_origen) && (
+                        <span style={estiloEtiquetaSitio}>{etiquetaSitio(o.sitio_origen)}</span>
+                      )}
                       {o.reservado && (
                         <span style={{ fontSize:10, fontFamily:"var(--font-mono)", background:"var(--accent)", color:"var(--bg)", borderRadius:3, padding:"1px 5px" }}>
                           RESERVADO
@@ -896,6 +900,9 @@ export default function WebOrders() {
                   <div style={{ display:"flex", flexDirection:"column", gap:2 }}>
                     <span style={{ fontFamily:"var(--font-mono)", fontSize:11, color:"var(--text-dim)" }}>
                       PEDIDO WEB #{selected.numero}
+                      {etiquetaSitio(selected.sitio_origen) && (
+                        <span style={{ ...estiloEtiquetaSitio, marginLeft: 8 }}>{etiquetaSitio(selected.sitio_origen)}</span>
+                      )}
                     </span>
                     {selected.order_id && (
                       <span style={{ fontFamily:"var(--font-mono)", fontSize:11, color:"var(--accent)", fontWeight:700 }}>

@@ -6,6 +6,7 @@ import {
   getLastSalePrice, getPriceConfig, getCustomer, scanComprobanteImage,
 } from "../utils/api";
 import { useAuth } from "../utils/useAuth";
+import { etiquetaSitio, estiloEtiquetaSitio } from "../utils/sitios";
 import { useToast } from "../utils/useToast";
 import { useVendedores } from "../utils/useVendedores";
 import ProductSearchBar from "../components/ProductSearchBar";
@@ -1317,6 +1318,9 @@ export default function Comprobantes({ initialCreating = false }) {
                             <span style={{ marginLeft:5, fontSize:10, fontFamily:"var(--font-mono)", color:"var(--text-dim)" }}>
                               #{c.web_order_numero}
                             </span>
+                          )}
+                          {etiquetaSitio(c.web_order_sitio) && (
+                            <span style={{ ...estiloEtiquetaSitio, marginLeft: 5 }}>{etiquetaSitio(c.web_order_sitio)}</span>
                           )}
                         </td>
                         <td style={{ fontSize:14, textDecoration: isDeleted ? "line-through" : undefined }}>

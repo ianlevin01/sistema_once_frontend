@@ -5,6 +5,7 @@ import {
 } from "../utils/api";
 import { useToast } from "../utils/useToast";
 import { useAuth } from "../utils/useAuth";
+import { etiquetaSitio, estiloEtiquetaSitio } from "../utils/sitios";
 import { useVendedores } from "../utils/useVendedores";
 import ProductSearchBar from "../components/ProductSearchBar";
 import { printComprobantePDF, printRemitoPDF } from "../utils/printDoc";
@@ -1455,6 +1456,9 @@ export default function CajaListado() {
                             <span style={{ marginLeft:5, fontSize:10, fontFamily:"var(--font-mono)", color:"var(--text-dim)" }}>
                               #{n.web_order_numero}
                             </span>
+                          )}
+                          {etiquetaSitio(n.web_order_sitio) && (
+                            <span style={{ ...estiloEtiquetaSitio, marginLeft: 5 }}>{etiquetaSitio(n.web_order_sitio)}</span>
                           )}
                         </td>
                         <td style={{ fontSize:13, color:"var(--text-muted)", fontFamily:"var(--font-mono)" }}>{fmtDate(n.created_at)}</td>
