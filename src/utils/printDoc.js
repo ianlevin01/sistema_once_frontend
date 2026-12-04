@@ -592,6 +592,7 @@ export function printRemitoTransporte(remito) {
       ${(remito.customer_localidad || remito.customer_provincia)
         ? `<div class="dest-location">${[remito.customer_localidad, remito.customer_provincia].filter(Boolean).join(" — ")}</div>`
         : ""}
+      ${remito.customer_phone ? `<div class="dest-location">Tel.: ${remito.customer_phone}</div>` : ""}
       <div class="dest-cuit">
         CUIT: ${remito.customer_document || "0"}&nbsp;&nbsp;&nbsp;
         ${remito.customer_condicion_iva || "IVA RESPONSABLE INSCRIPTO"}

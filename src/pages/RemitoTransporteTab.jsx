@@ -207,6 +207,9 @@ export default function RemitoTransporteTab() {
                   ))}
                 </div>
               )}
+              {custSel?.phone && (
+                <div style={{ fontSize: 12, color: "var(--text-dim)", marginTop: 4 }}>📞 {custSel.phone}</div>
+              )}
             </div>
 
             {/* Transporte */}
